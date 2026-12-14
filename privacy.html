@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChoiceBridge privacy policy</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;line-height:1.6;color:#202124}</style>
+</head><body>
+<h1>Privacy policy</h1>
+<p>Last updated: December 14, 2026</p>
+<p>ChoiceBridge ("the add-on") is a Google Forms add-on that fills form questions from a Google Sheet you choose and limits how many times each option can be picked.</p>
+<h2>Google data the add-on accesses and why</h2>
+<ul>
+<li><b>Google Forms</b> (<code>forms</code>): to read the questions and responses of forms where you use the add-on, count how often each option was chosen, update the options, and close the form when options run out. The full Forms scope is needed because the hourly sync runs without an open form.</li>
+<li><b>Google Sheets, read only</b> (<code>spreadsheets.readonly</code>): to read the option list and limits from the sheet you link. The add-on never changes your sheets.</li>
+<li><b>Display and triggers</b> (<code>script.container.ui</code>, <code>script.scriptapp</code>): to show the sidebar and to run sync when a response arrives and once an hour.</li>
+<li><b>External requests</b> (<code>script.external_request</code>): only to send a license key you enter to Gumroad's license verification service. No Google user data is included in that request.</li>
+</ul>
+<h2>Storage</h2>
+<p>The add-on stores its settings (which question is linked to which sheet tab) and per-option counts in your Google account's Apps Script user properties. Response content is not stored, copied, or sent anywhere. We do not run servers that receive your Google data.</p>
+<h2>Sharing</h2>
+<p>We do not sell, share, or transfer Google user data to anyone, and we do not use it for advertising or to train AI models. The use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+<h2>Deleting your data</h2>
+<p>Uninstall the add-on from Google Forms (Extensions → Add-ons → Manage add-ons) and remove its access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. This stops all syncing. Saved settings and counts stay in your account's private Apps Script storage, which only your account can access, and are no longer read or used.</p>
+<h2>Contact</h2>
+<p>nesterderek0@gmail.com</p>
+</body></html>
