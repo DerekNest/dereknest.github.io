@@ -226,5 +226,23 @@
     return out;
   }
 
-  return { PLATFORMS, CONDITIONS, DEFAULT_TEMPLATE, AI_FIELDS, AI_PROMPT, buildTitle, buildDescription, buildHashtags, buildAll, fillTemplate, packTokens, parseAiFields };
+  // One row per saved item and site, so a seller can paste into a spreadsheet
+  // or start a bulk upload. RFC 4180 quoting.
+  function csvCell(v) {
+    const s = String(v == null ? "" : v);
+    return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function toCsv(items, template, platformKeys) {
+    const head = ["site", "title", "description", "condition", "price", "brand", "item_type", "size", "color"];
+    const rows = [head];
+    for (const it of items) {
+      const all = buildAll(it, template, platformKeys);
+      for (const r of Object.values(all)) {
+        rows.push([r.name, r.title, r.description, r.condition, r.price, it.brand, it.itemType, it.size, it.color]);
+      }
+    }
+    return rows.map((r) => r.map(csvCell).join(",")).join("\r\n");
+  }
+
+  return { PLATFORMS, CONDITIONS, DEFAULT_TEMPLATE, AI_FIELDS, AI_PROMPT, buildTitle, buildDescription, buildHashtags, buildAll, toCsv, fillTemplate, packTokens, parseAiFields };
 });

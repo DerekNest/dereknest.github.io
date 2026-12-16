@@ -60,7 +60,7 @@
         <div class="field-head"><label>Title</label><span><span class="count" data-max="${r.titleMax}"></span> <button class="copy" data-copy="t-${k}">Copy</button></span></div>
         <input type="text" id="t-${k}" value="${esc(r.title)}">` : `<div class="hint">No title field. The first line of the description is what buyers see in search.</div>`;
       return `<div class="out">
-        <div class="out-head"><h3>${esc(r.name)}</h3><span>${r.condition ? `<span class="pill">${esc(r.condition)}</span>` : ""} ${r.price ? `<span class="pill">$${esc(r.price)}</span>` : ""}</span></div>
+        <div class="out-head"><h3>${esc(r.name)}</h3><span><button class="copy" data-copyall="${k}">Copy all</button> ${r.condition ? `<span class="pill">${esc(r.condition)}</span>` : ""} ${r.price ? `<span class="pill">$${esc(r.price)}</span>` : ""}</span></div>
         ${titleBlock}
         <div class="field-head"><label>Description</label><span><span class="count" data-max="${r.descMax}"></span> <button class="copy" data-copy="d-${k}">Copy</button></span></div>
         <textarea id="d-${k}" rows="9">${esc(r.description)}</textarea>
@@ -89,8 +89,12 @@
   $("outputs").addEventListener("click", async (e) => {
     const b = e.target.closest("button.copy");
     if (!b) return;
-    const el = $(b.dataset.copy);
-    try { await navigator.clipboard.writeText(el.value); } catch (err) { el.select(); document.execCommand("copy"); }
+    let text;
+    if (b.dataset.copyall) {
+      const k = b.dataset.copyall, t = $("t-" + k);
+      text = (t ? t.value + "\n\n" : "") + $("d-" + k).value;
+    } else text = $(b.dataset.copy).value;
+    try { await navigator.clipboard.writeText(text); } catch (err) { /* clipboard blocked; seller can still select the text */ }
     b.textContent = "Copied"; b.classList.add("copied");
     setTimeout(() => { b.textContent = "Copy"; b.classList.remove("copied"); }, 1200);
   });
@@ -118,6 +122,17 @@
     if (e.target.dataset.load != null) { setItem(items[+e.target.dataset.load]); render(); }
     if (e.target.dataset.del != null) { items.splice(+e.target.dataset.del, 1); save(STORE.items, items); renderSaved(); }
   });
+
+  $("exportCsv").addEventListener("click", () => {
+    const items = load(STORE.items, []);
+    if (!items.length) { alertSaved(); return; }
+    const csv = L.toCsv(items, $("template").value, selectedPlatforms());
+    const url = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = "listsmith-" + new Date().toISOString().slice(0, 10) + ".csv";
+    a.click(); URL.revokeObjectURL(url);
+  });
+  function alertSaved() { $("savedList").innerHTML = '<li><span class="hint">Save an item first, then export.</span></li>'; }
 
   // --- photos and AI fill ---
   function updateAiButton() {
