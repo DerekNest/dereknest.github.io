@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ListSmith: one item, ready listings for eBay, Poshmark, Mercari, Depop, Vinted and Facebook</title>
+<meta name="description" content="Free listing helper for resellers. Enter an item once (or fill it from photos) and get titles and descriptions sized for each marketplace, written from your own template.">
+<style>
+  :root { --ink:#1d2430; --muted:#5b6575; --line:#dde2ea; --bg:#f6f7f9; --card:#fff; --accent:#0f6e56; --accent-soft:#e3f3ee; --warn:#b4471b; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:18px 24px 10px; max-width:1240px; margin:0 auto; }
+  header h1 { margin:0; font-size:22px; }
+  header p { margin:4px 0 0; color:var(--muted); }
+  main { max-width:1240px; margin:0 auto; padding:8px 24px 40px; display:grid; grid-template-columns: 420px 1fr; gap:20px; align-items:start; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  section.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:16px; }
+  h2 { font-size:15px; margin:0 0 10px; }
+  label { display:block; font-size:12px; font-weight:600; color:var(--muted); margin:8px 0 3px; }
+  input[type=text], input[type=password], select, textarea { width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:6px; font:inherit; background:#fff; color:inherit; }
+  textarea { resize:vertical; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .row3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+  button { font:inherit; padding:7px 12px; border-radius:6px; border:1px solid var(--line); background:#fff; cursor:pointer; color:inherit; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button:disabled { opacity:.55; cursor:default; }
+  .hint { font-size:12px; color:var(--muted); margin-top:6px; }
+  .err { color:var(--warn); font-size:13px; margin-top:6px; }
+  .thumbs { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+  .thumbs img { width:64px; height:64px; object-fit:cover; border-radius:6px; border:1px solid var(--line); }
+  .platforms { display:flex; flex-wrap:wrap; gap:6px 14px; }
+  .platforms label { display:flex; align-items:center; gap:5px; font-weight:500; color:var(--ink); margin:0; font-size:14px; }
+  .out { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:14px; }
+  .out-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; }
+  .out-head h3 { margin:0; font-size:15px; }
+  .pill { font-size:12px; background:var(--accent-soft); color:var(--accent); padding:2px 8px; border-radius:999px; }
+  .field-head { display:flex; justify-content:space-between; align-items:baseline; margin-top:8px; }
+  .count { font-size:12px; color:var(--muted); }
+  .count.over { color:var(--warn); font-weight:600; }
+  .copy { font-size:12px; padding:3px 9px; }
+  .copied { background:var(--accent-soft); border-color:var(--accent); }
+  .saved-list { list-style:none; padding:0; margin:0; max-height:220px; overflow:auto; }
+  .saved-list li { display:flex; justify-content:space-between; align-items:center; gap:6px; padding:5px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  .saved-list li span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  details summary { cursor:pointer; font-weight:600; font-size:14px; }
+  .empty { color:var(--muted); padding:30px; text-align:center; border:1px dashed var(--line); border-radius:10px; background:#fff; }
+  footer { max-width:1240px; margin:0 auto; padding:0 24px 30px; color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ListSmith</h1>
+  <p>Enter an item once. Get a title and description sized for every site you sell on, in your own words.</p>
+</header>
+<main>
+  <div>
+    <section class="card">
+      <h2>1. Photos (optional)</h2>
+      <input type="file" id="photos" accept="image/*" multiple>
+      <div class="thumbs" id="thumbs"></div>
+      <button id="aiFill" class="primary" style="margin-top:10px" disabled>Fill fields from photos</button>
+      <div class="hint" id="aiHint">Add a free Google AI key under Settings to fill fields from photos. Photos of the brand tag and size tag work best.</div>
+      <div class="err" id="aiErr"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. Item</h2>
+      <div class="row">
+        <div><label for="brand">Brand</label><input type="text" id="brand" placeholder="Patagonia"></div>
+        <div><label for="itemType">Item type</label><input type="text" id="itemType" placeholder="Fleece Jacket"></div>
+      </div>
+      <div class="row">
+        <div><label for="style">Style / model</label><input type="text" id="style" placeholder="Retro-X"></div>
+        <div><label for="department">Department</label>
+          <select id="department"><option value=""></option><option>Women's</option><option>Men's</option><option>Unisex</option><option>Kids</option><option>Girls</option><option>Boys</option></select>
+        </div>
+      </div>
+      <div class="row3">
+        <div><label for="size">Size</label><input type="text" id="size" placeholder="L"></div>
+        <div><label for="color">Color</label><input type="text" id="color" placeholder="Natural"></div>
+        <div><label for="price">Price</label><input type="text" id="price" placeholder="120"></div>
+      </div>
+      <div class="row">
+        <div><label for="material">Material</label><input type="text" id="material" placeholder="Polyester"></div>
+        <div><label for="condition">Condition</label><select id="condition"></select></div>
+      </div>
+      <label for="flaws">Flaws</label><input type="text" id="flaws" placeholder="small mark on left cuff">
+      <label for="measurements">Measurements (one per line)</label>
+      <textarea id="measurements" rows="3" placeholder="Pit to pit: 24 in&#10;Length: 28 in"></textarea>
+      <label for="keywords">Extra search keywords (comma separated)</label>
+      <input type="text" id="keywords" placeholder="sherpa, full zip, gorpcore">
+      <label for="notes">Notes for buyers</label>
+      <textarea id="notes" rows="2" placeholder="Smoke-free home"></textarea>
+      <div style="display:flex; gap:8px; margin-top:12px">
+        <button id="saveItem">Save item</button>
+        <button id="newItem">New item</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Sites</h2>
+      <div class="platforms" id="platforms"></div>
+    </section>
+
+    <section class="card">
+      <details>
+        <summary>Your description template</summary>
+        <div class="hint">Write it the way you write listings. Placeholders: {{brand}} {{style}} {{itemType}} {{department}} {{size}} {{color}} {{material}} {{condition}} {{flaws}} {{measurements}} {{notes}} {{price}}. A line whose placeholders are all empty is left out.</div>
+        <textarea id="template" rows="12" style="margin-top:8px; font-family:ui-monospace,Menlo,monospace; font-size:13px"></textarea>
+        <button id="resetTemplate" style="margin-top:6px">Reset to default</button>
+      </details>
+    </section>
+
+    <section class="card">
+      <details>
+        <summary>Saved items <span id="savedCount"></span></summary>
+        <ul class="saved-list" id="savedList"></ul>
+      </details>
+    </section>
+
+    <section class="card">
+      <details id="settings">
+        <summary>Settings</summary>
+        <label for="apiKey">Google AI (Gemini) API key</label>
+        <input type="password" id="apiKey" placeholder="Paste key" autocomplete="off">
+        <div class="hint">Free from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. It is stored only in this browser and sent only to Google. Free-tier keys may let Google use the photos to improve its models.</div>
+        <label for="model">Model</label>
+        <input type="text" id="model" placeholder="gemini-flash-latest">
+      </details>
+    </section>
+  </div>
+
+  <div id="outputs"><div class="empty">Fill in a brand or item type to see your listings.</div></div>
+</main>
+<footer>Everything stays in your browser. ListSmith never posts for you, so your marketplace accounts stay safe.</footer>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
