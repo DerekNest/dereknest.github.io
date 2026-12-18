@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doppler Equation, Nyquist Limit and Aliasing Explained (Ultrasound)</title>
+<meta name="description" content="The ultrasound Doppler equation term by term, why the angle matters, what the Nyquist limit is, and five ways to fix aliasing. With two worked examples and diagrams.">
+<link rel="canonical" href="https://dereknest.github.io/spi/doppler-equation-aliasing.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Doppler equation, Nyquist limit and aliasing, explained">
+<meta property="og:description" content="The Doppler equation term by term, the Nyquist limit, and five ways to fix aliasing, with worked examples.">
+<meta property="og:url" content="https://dereknest.github.io/spi/doppler-equation-aliasing.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a5a85'/%3E%3Cpath d='M4 16c3-10 5-10 8 0s5 10 8 0 5-10 8 0' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "The Doppler equation, Nyquist limit and aliasing, explained",
+      "description": "The ultrasound Doppler equation term by term, why the angle matters, what the Nyquist limit is, and five ways to fix aliasing.",
+      "url": "https://dereknest.github.io/spi/doppler-equation-aliasing.html",
+      "mainEntityOfPage": "https://dereknest.github.io/spi/doppler-equation-aliasing.html",
+      "inLanguage": "en",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "isAccessibleForFree": true,
+      "author": { "@type": "Organization", "name": "SPI Physics, Explained", "url": "https://dereknest.github.io/spi/" },
+      "publisher": { "@type": "Organization", "name": "SPI Physics, Explained", "url": "https://dereknest.github.io/spi/" },
+      "about": { "@type": "Thing", "name": "Doppler ultrasound" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the Nyquist limit in ultrasound?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It is the highest Doppler shift a pulsed system can display without aliasing, and it equals half the pulse repetition frequency (PRF/2)." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why can't continuous-wave Doppler alias?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Continuous-wave Doppler transmits and receives all the time, so the Doppler signal is not sampled at a PRF and there is no Nyquist limit. The cost is range ambiguity: it cannot tell which depth a velocity came from." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does color Doppler alias?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Color Doppler is a pulsed technique, so it has a Nyquist limit. Aliased flow wraps from one end of the color bar to the other. Power Doppler does not alias, because it shows only the strength of the Doppler signal." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./">SPI Physics, Explained</a>
+    <nav class="site-nav" aria-label="Site">
+      <ul>
+        <li><a href="./">Practice quiz</a></li>
+        <li><a href="spi-formula-sheet.html">Formula sheet</a></li>
+        <li><a href="13-microsecond-rule.html">13 µs rule</a></li>
+        <li><a href="doppler-equation-aliasing.html" aria-current="page">Doppler and aliasing</a></li>
+        <li><a href="axial-vs-lateral-resolution.html">Axial vs lateral</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+<article>
+  <h1>The Doppler equation, Nyquist limit and aliasing, explained</h1>
+  <p class="lede">Doppler questions come down to two ideas: how big the frequency shift is, and whether the machine samples fast enough to display it. This page takes them in that order.</p>
+
+  <h2>The Doppler equation</h2>
+  <p class="formula" role="math" aria-label="delta f equals 2 times f zero times v times cosine theta, divided by c">Δ<var>f</var> = <span class="frac"><span class="num">2 × <var>f</var><sub>0</sub> × <var>v</var> × cos θ</span><span class="sl"> / </span><span class="den"><var>c</var></span></span></p>
+  <ul>
+    <li>Δ<var>f</var> is the Doppler shift: received frequency minus transmitted frequency.</li>
+    <li><var>f</var><sub>0</sub> is the transmitted frequency.</li>
+    <li><var>v</var> is the speed of the blood.</li>
+    <li>θ is the angle between the beam and the direction of flow.</li>
+    <li><var>c</var> is the speed of sound, 1540 m/s in soft tissue.</li>
+    <li>The 2 is there because the shift happens twice. The red cell is a moving receiver on the way in and a moving source on the way out.</li>
+  </ul>
+  <p>The shift is proportional to <var>f</var><sub>0</sub>, to <var>v</var> and to cos θ. Double any one of them and the shift doubles.</p>
+
+  <h2>Why the angle matters</h2>
+  <figure>
+    <svg viewBox="0 0 400 210" role="img" aria-labelledby="figang-t figang-d">
+      <title id="figang-t">The Doppler angle</title>
+      <desc id="figang-d">An ultrasound beam meets a horizontal vessel at angle theta to the direction of flow. Only the part of the velocity that points along the beam, v times cosine theta, produces a Doppler shift.</desc>
+      <defs>
+        <marker id="ahv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" class="f-bad"/>
+        </marker>
+        <marker id="ahc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" class="f-ok"/>
+        </marker>
+      </defs>
+      <rect x="10" y="120" width="380" height="50" class="f-soft"/>
+      <line x1="10" y1="120" x2="390" y2="120" class="s-ink" stroke-width="2"/>
+      <line x1="10" y1="170" x2="390" y2="170" class="s-ink" stroke-width="2"/>
+      <text x="20" y="190" font-size="13" class="t-muted">vessel</text>
+      <g transform="rotate(-30 108 22)"><rect x="88" y="10" width="40" height="22" rx="4" class="f-ink"/></g>
+      <text x="140" y="20" font-size="13">transducer</text>
+      <line x1="115" y1="35" x2="200" y2="145" class="s-accent" stroke-width="2.5" stroke-dasharray="7 5"/>
+      <text x="128" y="84" font-size="13" class="t-accent" text-anchor="end">beam</text>
+      <line x1="200" y1="145" x2="96" y2="145" class="s-bad" stroke-width="3" marker-end="url(#ahv)"/>
+      <text x="80" y="150" font-size="14" class="t-bad" font-style="italic">v</text>
+      <line x1="200" y1="145" x2="161" y2="94.500" class="s-ok" stroke-width="3" marker-end="url(#ahc)"/>
+      <line x1="96" y1="145" x2="161" y2="94.500" class="s-muted" stroke-width="1.2" stroke-dasharray="3 4"/>
+      <path d="M168 145 A32 32 0 0 1 180.400 119.700" class="nofill s-ink" stroke-width="1.5"/>
+      <text x="150" y="134" font-size="14">θ</text>
+      <text x="236" y="72" font-size="13" class="t-ok">part of v along the beam</text>
+      <text x="236" y="90" font-size="13" class="t-ok">= v × cos θ</text>
+      <circle cx="200" cy="145" r="4" class="f-ink"/>
+    </svg>
+    <figcaption>The machine only senses the part of the velocity that points along the beam.</figcaption>
+  </figure>
+  <div class="table-scroll">
+    <table>
+      <caption>Fraction of the true velocity the beam senses</caption>
+      <thead><tr><th scope="col">Angle θ</th><th scope="col">cos θ</th><th scope="col">What the beam senses</th></tr></thead>
+      <tbody>
+        <tr><td>0°</td><td>1.00</td><td>All of it</td></tr>
+        <tr><td>30°</td><td>0.87</td><td>87%</td></tr>
+        <tr><td>45°</td><td>0.71</td><td>71%</td></tr>
+        <tr><td>60°</td><td>0.50</td><td>Half</td></tr>
+        <tr><td>90°</td><td>0</td><td>Nothing</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>At 0° you get the full shift. At 90° you get none, even though blood is flowing. The machine divides by cos θ to recover the true velocity, and cos θ changes quickly at large angles, so a small error in the angle you set becomes a large velocity error. That is the reason for keeping θ at 60° or less.</p>
+
+  <div class="card example">
+    <h3>Worked example 1: find the shift</h3>
+    <p><strong><var>f</var><sub>0</sub> = 5 MHz, blood velocity 80 cm/s, angle 60°. What is the Doppler shift?</strong></p>
+    <p>Convert first: 5 MHz = 5,000,000 Hz, 80 cm/s = 0.8 m/s, cos 60° = 0.5.</p>
+    <p>Δ<var>f</var> = <span class="frac"><span class="num">2 × 5,000,000 × 0.8 × 0.5</span><span class="sl"> / </span><span class="den">1540</span></span> = <span class="frac"><span class="num">4,000,000</span><span class="sl"> / </span><span class="den">1540</span></span> ≈ 2600 Hz = <strong>2.6 kHz</strong>.</p>
+    <p>Megahertz went in and kilohertz came out. Doppler shifts from blood fall in the audible range, which is why you can listen to them.</p>
+  </div>
+
+  <h2>The Nyquist limit and aliasing</h2>
+  <p>Pulsed-wave (PW) Doppler looks at the flow once per pulse, so its sampling rate is the PRF. A sampled system can only follow a frequency correctly if it samples at least twice per cycle. The highest shift PW Doppler can display is therefore half the PRF:</p>
+  <p class="formula" role="math" aria-label="Nyquist limit equals P R F divided by 2">Nyquist limit = <span class="frac"><span class="num">PRF</span><span class="sl"> / </span><span class="den">2</span></span></p>
+  <p>A shift above the limit is not lost. It <strong>aliases</strong>: the top of the waveform is cut off and reappears on the wrong side of the baseline.</p>
+  <figure>
+    <svg viewBox="0 0 400 230" role="img" aria-labelledby="figal-t figal-d">
+      <title id="figal-t">Aliasing on a spectral Doppler display</title>
+      <desc id="figal-d">A spectral waveform with three systolic peaks. Each peak rises above the Nyquist limit at the top of the display; the cut-off tips wrap around and appear rising from the bottom of the display, below the baseline.</desc>
+      <line x1="40" y1="40" x2="390" y2="40" class="s-muted" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <line x1="40" y1="200" x2="390" y2="200" class="s-muted" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <line x1="40" y1="120" x2="390" y2="120" class="s-ink" stroke-width="1.5"/>
+      <text x="44" y="32" font-size="12" class="t-muted">Nyquist limit, +PRF/2</text>
+      <text x="44" y="216" font-size="12" class="t-muted">−PRF/2</text>
+      <text x="34" y="124" font-size="12" text-anchor="end">0</text>
+      <g class="nofill s-accent" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <polyline points="45,105 60,110 74,40"/>
+        <polyline points="91.250,40 110,90 160,105 170,110 184,40"/>
+        <polyline points="201.250,40 220,90 270,105 280,110 294,40"/>
+        <polyline points="311.250,40 330,90 380,105"/>
+      </g>
+      <g class="nofill s-bad" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <polyline points="74,200 80,170 91.250,200"/>
+        <polyline points="184,200 190,170 201.250,200"/>
+        <polyline points="294,200 300,170 311.250,200"/>
+      </g>
+      <text x="100" y="160" font-size="13" class="t-bad">cut-off peaks reappear here</text>
+      <text x="100" y="140" font-size="13" class="t-accent">true waveform</text>
+    </svg>
+    <figcaption>Aliasing: the part of each peak above the Nyquist limit wraps around to the opposite side.</figcaption>
+  </figure>
+
+  <div class="card example">
+    <h3>Worked example 2: will it alias?</h3>
+    <p><strong>The 2.6 kHz shift from example 1 is sampled with a PRF of 4 kHz. Does it alias, and what is the fastest flow this setup can show?</strong></p>
+    <p>Nyquist limit = 4 kHz ÷ 2 = 2 kHz. The shift is 2.6 kHz, which is higher, so <strong>it aliases</strong>.</p>
+    <p>For the fastest flow, put the Nyquist limit into the rearranged equation:</p>
+    <p><var>v</var> = <span class="frac"><span class="num">Δ<var>f</var> × <var>c</var></span><span class="sl"> / </span><span class="den">2 × <var>f</var><sub>0</sub> × cos θ</span></span> = <span class="frac"><span class="num">2000 × 1540</span><span class="sl"> / </span><span class="den">2 × 5,000,000 × 0.5</span></span> ≈ 0.62 m/s = <strong>62 cm/s</strong>.</p>
+    <p>The blood is moving at 80 cm/s, so the peaks wrap.</p>
+  </div>
+
+  <h2>Five ways to fix aliasing, and why each works</h2>
+  <ol>
+    <li><strong>Raise the scale (PRF).</strong> A higher PRF raises the Nyquist limit. At a PRF of 6 kHz the limit is 3 kHz, above the 2.6 kHz shift.</li>
+    <li><strong>Shift the baseline.</strong> This gives the whole PRF range to one flow direction, up to 4 kHz in the example, at the cost of the other direction.</li>
+    <li><strong>Lower the transmit frequency.</strong> The velocity is the same but the shift is smaller. At 2.5 MHz the shift in the example is 1.3 kHz, under the 2 kHz limit.</li>
+    <li><strong>Use a shallower window.</strong> Depth caps the PRF, because the machine must wait for each echo (PRF in kHz ≈ 77 ÷ depth in cm). A gate at 12 cm allows about 6.4 kHz; at 6 cm, about 12.8 kHz.</li>
+    <li><strong>Switch to continuous-wave (CW) Doppler.</strong> CW is never sampled, so it has no Nyquist limit. The cost is that it cannot tell you the depth the signal came from.</li>
+  </ol>
+
+  <div class="trap">
+    <p><strong>Common mix-up.</strong> The Nyquist limit in kHz depends only on the PRF. The highest <em>velocity</em> you can measure without aliasing also depends on the transmit frequency and the angle. A question that changes <var>f</var><sub>0</sub> does not move the Nyquist limit, but it does move the velocity at which aliasing starts.</p>
+  </div>
+
+  <h2>Quick answers</h2>
+  <details>
+    <summary>What is the Nyquist limit in ultrasound?</summary>
+    <p>It is the highest Doppler shift a pulsed system can display without aliasing, and it equals half the pulse repetition frequency (PRF/2).</p>
+  </details>
+  <details>
+    <summary>Why can't continuous-wave Doppler alias?</summary>
+    <p>Continuous-wave Doppler transmits and receives all the time, so the Doppler signal is not sampled at a PRF and there is no Nyquist limit. The cost is range ambiguity: it cannot tell which depth a velocity came from.</p>
+  </details>
+  <details>
+    <summary>Does color Doppler alias?</summary>
+    <p>Yes. Color Doppler is a pulsed technique, so it has a Nyquist limit. Aliased flow wraps from one end of the color bar to the other. Power Doppler does not alias, because it shows only the strength of the Doppler signal.</p>
+  </details>
+
+  <section class="related" aria-labelledby="rel-title">
+    <h2 id="rel-title">Keep going</h2>
+    <ul>
+      <li><a href="./">Try the free SPI ultrasound physics practice questions (8 on Doppler)</a></li>
+      <li><a href="13-microsecond-rule.html">Why depth limits PRF: the 13 microsecond rule</a></li>
+      <li><a href="spi-formula-sheet.html">Free SPI formula sheet</a></li>
+      <li><a href="axial-vs-lateral-resolution.html">Axial vs lateral resolution</a></li>
+    </ul>
+  </section>
+
+  <aside class="cta" aria-labelledby="cta-title">
+    <h2 id="cta-title">More Doppler practice</h2>
+    <p><em>SPI Physics, Explained</em> has 139 fully worked problems + formula sheet, printable PDF, including a full set on spectral and color Doppler.</p>
+    <p class="cta-links">
+      <a class="btn" href="https://nesterdare.gumroad.com/l/spi-physics">Get the full guide</a>
+      <a href="spi-physics-free-sample.pdf">Read a free sample PDF first</a>
+    </p>
+  </aside>
+</article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="disclaimer">Independent study aid. Not affiliated with, endorsed by, or sponsored by ARDMS. Original material; contains no actual exam questions.</p>
+    <p>"SPI" and "ARDMS" are used only to describe the exam these pages help you prepare for. Always check the current official content outline.</p>
+  </div>
+</footer>
+</body>
+</html>

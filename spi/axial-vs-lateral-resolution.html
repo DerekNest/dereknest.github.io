@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axial vs Lateral Resolution in Ultrasound: What Sets Each One</title>
+<meta name="description" content="Axial resolution is half the spatial pulse length; lateral resolution is the beam width. Side-by-side comparison, a diagram, two worked examples and the usual traps.">
+<link rel="canonical" href="https://dereknest.github.io/spi/axial-vs-lateral-resolution.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Axial vs lateral resolution in ultrasound">
+<meta property="og:description" content="What sets each one, how to calculate them, and how to tell them apart in a question.">
+<meta property="og:url" content="https://dereknest.github.io/spi/axial-vs-lateral-resolution.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a5a85'/%3E%3Cpath d='M4 16c3-10 5-10 8 0s5 10 8 0 5-10 8 0' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Axial vs lateral resolution in ultrasound",
+      "description": "Axial resolution is half the spatial pulse length; lateral resolution is the beam width. A side-by-side comparison with worked examples.",
+      "url": "https://dereknest.github.io/spi/axial-vs-lateral-resolution.html",
+      "mainEntityOfPage": "https://dereknest.github.io/spi/axial-vs-lateral-resolution.html",
+      "inLanguage": "en",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "isAccessibleForFree": true,
+      "author": { "@type": "Organization", "name": "SPI Physics, Explained", "url": "https://dereknest.github.io/spi/" },
+      "publisher": { "@type": "Organization", "name": "SPI Physics, Explained", "url": "https://dereknest.github.io/spi/" },
+      "about": { "@type": "Thing", "name": "Spatial resolution in ultrasound imaging" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which is better in ultrasound, axial or lateral resolution?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Axial resolution is usually better, meaning a smaller number. Imaging pulses are typically around a millimeter long, while the beam is usually several millimeters wide away from the focus." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does axial resolution change with depth?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Axial resolution is half the spatial pulse length, and the pulse length is set when the pulse is made. Lateral resolution does change with depth, because the beam width changes." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is elevational resolution?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Elevational resolution is the slice thickness: the beam's width in the third dimension, perpendicular to the image plane. It is improved by a lens or by 1.5-D and 2-D arrays that focus in elevation." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./">SPI Physics, Explained</a>
+    <nav class="site-nav" aria-label="Site">
+      <ul>
+        <li><a href="./">Practice quiz</a></li>
+        <li><a href="spi-formula-sheet.html">Formula sheet</a></li>
+        <li><a href="13-microsecond-rule.html">13 µs rule</a></li>
+        <li><a href="doppler-equation-aliasing.html">Doppler and aliasing</a></li>
+        <li><a href="axial-vs-lateral-resolution.html" aria-current="page">Axial vs lateral</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+<article>
+  <h1>Axial vs lateral resolution in ultrasound</h1>
+  <p class="lede">Both describe the smallest gap between two reflectors that still shows up as two separate dots. They differ in which way the gap runs, and in what part of the system sets the limit.</p>
+
+  <h2>The short version</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col"><span class="vh">Property</span></th><th scope="col">Axial resolution</th><th scope="col">Lateral resolution</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Reflectors lie</th><td>along the beam, one behind the other</td><td>across the beam, side by side</td></tr>
+        <tr><th scope="row">Set by</th><td>spatial pulse length (SPL)</td><td>beam width</td></tr>
+        <tr><th scope="row">Value</th><td>SPL ÷ 2</td><td>about equal to the beam width at that depth</td></tr>
+        <tr><th scope="row">Changes with depth?</th><td>No</td><td>Yes, best at the focus</td></tr>
+        <tr><th scope="row">Improved by</th><td>higher frequency, fewer cycles per pulse (more damping)</td><td>focusing at the depth of interest, higher frequency, a larger aperture for the far field</td></tr>
+        <tr><th scope="row">Also called</th><td>longitudinal, range, radial, depth</td><td>angular, transverse, azimuthal</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>For both, a <strong>smaller number is better</strong>. An axial resolution of 0.2 mm beats 0.5 mm.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 270" role="img" aria-labelledby="figres-t figres-d">
+      <title id="figres-t">Axial and lateral reflector pairs in an ultrasound beam</title>
+      <desc id="figres-d">A beam travels downward from the transducer, narrows to a focus and widens again. One pair of reflectors lies along the beam axis, one behind the other: this tests axial resolution. A second pair lies side by side across the beam in the far field: this tests lateral resolution.</desc>
+      <rect x="70" y="14" width="100" height="18" rx="4" class="f-ink"/>
+      <text x="120" y="10" text-anchor="middle" font-size="12">transducer</text>
+      <path d="M70 32 Q135 140 50 258 L190 258 Q105 140 170 32 Z" class="f-soft"/>
+      <path d="M70 32 Q135 140 50 258" class="nofill s-accent" stroke-width="2"/>
+      <path d="M170 32 Q105 140 190 258" class="nofill s-accent" stroke-width="2"/>
+      <line x1="120" y1="32" x2="120" y2="258" class="s-muted" stroke-width="1" stroke-dasharray="4 5"/>
+      <circle cx="120" cy="76" r="5" class="f-bad"/>
+      <circle cx="120" cy="96" r="5" class="f-bad"/>
+      <line x1="190" y1="86" x2="134" y2="86" class="s-muted" stroke-width="1.2"/>
+      <text x="196" y="74" font-size="14" font-weight="700">Axial pair</text>
+      <text x="196" y="92" font-size="13">one behind the other</text>
+      <text x="196" y="109" font-size="13" class="t-muted">limit = pulse length ÷ 2</text>
+      <line x1="190" y1="144" x2="146" y2="144" class="s-muted" stroke-width="1.2"/>
+      <text x="196" y="148" font-size="13" class="t-muted">focus: beam is narrowest</text>
+      <circle cx="104" cy="226" r="5" class="f-ok"/>
+      <circle cx="136" cy="226" r="5" class="f-ok"/>
+      <line x1="190" y1="226" x2="148" y2="226" class="s-muted" stroke-width="1.2"/>
+      <text x="196" y="214" font-size="14" font-weight="700">Lateral pair</text>
+      <text x="196" y="232" font-size="13">side by side</text>
+      <text x="196" y="249" font-size="13" class="t-muted">limit = beam width here</text>
+    </svg>
+    <figcaption>Axial resolution separates reflectors stacked along the beam. Lateral resolution separates reflectors that sit side by side.</figcaption>
+  </figure>
+
+  <h2>Axial resolution: half the pulse length</h2>
+  <p>A pulse has a physical length in tissue, the <strong>spatial pulse length</strong>: SPL = number of cycles × wavelength. Picture two reflectors, one just behind the other. The echo from the deeper one has to cross the gap twice, once going in and once coming back, so it trails the first echo by twice the gap. The two echoes stay separate only if that lag is longer than the pulse itself, which means the gap must be more than half the pulse length:</p>
+  <p class="formula" role="math" aria-label="axial resolution equals spatial pulse length divided by 2">axial resolution = <span class="frac"><span class="num">SPL</span><span class="sl"> / </span><span class="den">2</span></span> = <span class="frac"><span class="num">cycles × λ</span><span class="sl"> / </span><span class="den">2</span></span></p>
+  <p>The pulse keeps the same length as it travels, so axial resolution is the same at every depth.</p>
+
+  <div class="card example">
+    <h3>Worked example 1: two probes compared</h3>
+    <p><strong>Find the axial resolution in soft tissue of (a) a 10 MHz, 2-cycle pulse and (b) a 3 MHz, 3-cycle pulse.</strong></p>
+    <p>In soft tissue, λ (mm) = 1.54 ÷ frequency (MHz).</p>
+    <p>(a) λ = 1.54 ÷ 10 = 0.154 mm. SPL = 2 × 0.154 = 0.308 mm. Axial resolution = <strong>0.15 mm</strong>.</p>
+    <p>(b) λ = 1.54 ÷ 3 = 0.513 mm. SPL = 3 × 0.513 = 1.54 mm. Axial resolution = <strong>0.77 mm</strong>.</p>
+    <p>The high-frequency, well-damped pulse resolves detail five times finer. The price is penetration, because attenuation rises with frequency.</p>
+  </div>
+
+  <h2>Lateral resolution: the beam width</h2>
+  <p>Now put the two reflectors side by side at the same depth. If the beam is wider than the gap between them, it hits both at once and their echoes merge into one smeared dot. If the beam is narrower than the gap, it hits them one at a time as it sweeps across, and they show as two.</p>
+  <p>So lateral resolution is about equal to the beam width, and the beam width changes with depth. It is narrowest at the focus, which is why you set the focus at the structure you care about. Beyond the focus the beam spreads out and lateral resolution gets worse.</p>
+
+  <div class="card example">
+    <h3>Worked example 2: resolved one way but not the other</h3>
+    <p><strong>An unfocused 12 mm disc operates at 4 MHz with a 3-cycle pulse. At the end of the near zone, can it separate two reflectors 4 mm apart?</strong></p>
+    <p>λ = 1.54 ÷ 4 = 0.385 mm. Near zone length = <span class="frac"><span class="num">D<sup>2</sup></span><span class="sl"> / </span><span class="den">4λ</span></span> = <span class="frac"><span class="num">144</span><span class="sl"> / </span><span class="den">4 × 0.385</span></span> ≈ 94 mm. The beam there is half the aperture wide: 6 mm.</p>
+    <p><em>Side by side:</em> the 6 mm beam is wider than the 4 mm gap, so <strong>no</strong>, they merge.</p>
+    <p><em>One behind the other:</em> SPL = 3 × 0.385 = 1.16 mm, so axial resolution is 0.58 mm. The 4 mm gap is far bigger than that, so <strong>yes</strong>, easily.</p>
+    <p>This is the usual pattern: axial resolution is better than lateral.</p>
+  </div>
+
+  <div class="trap">
+    <p><strong>Traps in the wording.</strong></p>
+    <ul>
+      <li>Higher frequency helps both, for different reasons: a shorter wavelength gives a shorter pulse (axial), and a higher-frequency beam diverges less in the far field (lateral).</li>
+      <li>Damping and the number of cycles affect axial resolution only. Focusing affects lateral resolution only.</li>
+      <li>"Parallel to the beam" means axial. "Perpendicular to the beam" means lateral.</li>
+      <li>Elevational resolution (slice thickness) and temporal resolution (frame rate) are separate ideas. Do not let them pull you off the question.</li>
+    </ul>
+  </div>
+
+  <h2>Quick answers</h2>
+  <details>
+    <summary>Which is better in ultrasound, axial or lateral resolution?</summary>
+    <p>Axial resolution is usually better, meaning a smaller number. Imaging pulses are typically around a millimeter long, while the beam is usually several millimeters wide away from the focus.</p>
+  </details>
+  <details>
+    <summary>Does axial resolution change with depth?</summary>
+    <p>No. Axial resolution is half the spatial pulse length, and the pulse length is set when the pulse is made. Lateral resolution does change with depth, because the beam width changes.</p>
+  </details>
+  <details>
+    <summary>What is elevational resolution?</summary>
+    <p>Elevational resolution is the slice thickness: the beam's width in the third dimension, perpendicular to the image plane. It is improved by a lens or by 1.5-D and 2-D arrays that focus in elevation.</p>
+  </details>
+
+  <section class="related" aria-labelledby="rel-title">
+    <h2 id="rel-title">Keep going</h2>
+    <ul>
+      <li><a href="./">Try the free SPI ultrasound physics practice questions</a></li>
+      <li><a href="spi-formula-sheet.html">Free SPI formula sheet (SPL, near zone length and the rest)</a></li>
+      <li><a href="13-microsecond-rule.html">The 13 microsecond rule and the range equation</a></li>
+      <li><a href="doppler-equation-aliasing.html">The Doppler equation, Nyquist limit and aliasing</a></li>
+    </ul>
+  </section>
+
+  <aside class="cta" aria-labelledby="cta-title">
+    <h2 id="cta-title">More problems like these</h2>
+    <p><em>SPI Physics, Explained</em> has 139 fully worked problems + formula sheet, printable PDF.</p>
+    <p class="cta-links">
+      <a class="btn" href="https://nesterdare.gumroad.com/l/spi-physics">Get the full guide</a>
+      <a href="spi-physics-free-sample.pdf">Read a free sample PDF first</a>
+    </p>
+  </aside>
+</article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="disclaimer">Independent study aid. Not affiliated with, endorsed by, or sponsored by ARDMS. Original material; contains no actual exam questions.</p>
+    <p>"SPI" and "ARDMS" are used only to describe the exam these pages help you prepare for. Always check the current official content outline.</p>
+  </div>
+</footer>
+</body>
+</html>

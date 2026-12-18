@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13 Microsecond Rule and Range Equation Explained (Ultrasound Physics)</title>
+<meta name="description" content="Why an echo takes 13 µs per centimeter of depth in soft tissue, how the range equation d = ct/2 works, and how to turn depth into PRP and PRF. With worked examples.">
+<link rel="canonical" href="https://dereknest.github.io/spi/13-microsecond-rule.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The 13 microsecond rule and the range equation, explained">
+<meta property="og:description" content="Where the 13 comes from, the range equation, and the PRP and PRF shortcuts that follow from it.">
+<meta property="og:url" content="https://dereknest.github.io/spi/13-microsecond-rule.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a5a85'/%3E%3Cpath d='M4 16c3-10 5-10 8 0s5 10 8 0 5-10 8 0' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "The 13 microsecond rule and the range equation, explained",
+      "description": "Why an echo takes 13 µs per centimeter of depth in soft tissue, how the range equation d = ct/2 works, and how to turn depth into PRP and PRF.",
+      "url": "https://dereknest.github.io/spi/13-microsecond-rule.html",
+      "mainEntityOfPage": "https://dereknest.github.io/spi/13-microsecond-rule.html",
+      "inLanguage": "en",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "isAccessibleForFree": true,
+      "author": { "@type": "Organization", "name": "SPI Physics, Explained", "url": "https://dereknest.github.io/spi/" },
+      "publisher": { "@type": "Organization", "name": "SPI Physics, Explained", "url": "https://dereknest.github.io/spi/" },
+      "about": { "@type": "Thing", "name": "Ultrasound range equation" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is 13 microseconds the one-way time or the round-trip time?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Round trip. In soft tissue the pulse needs about 6.5 µs to reach a reflector 1 cm deep and another 6.5 µs to return, 13 µs in total." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the 13 microsecond rule work in every medium?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. It assumes soft tissue at 1540 m/s. In any other medium use the range equation d = ct ÷ 2 with that medium's speed. In water at 1480 m/s, for example, the round trip takes about 13.5 µs per centimeter." }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the 13 microsecond rule give the maximum PRF?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The pulse repetition period must be at least 13 µs for every centimeter of imaging depth. PRF is 1 divided by PRP, which gives the shortcut PRF in kHz = 77 divided by depth in cm." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./">SPI Physics, Explained</a>
+    <nav class="site-nav" aria-label="Site">
+      <ul>
+        <li><a href="./">Practice quiz</a></li>
+        <li><a href="spi-formula-sheet.html">Formula sheet</a></li>
+        <li><a href="13-microsecond-rule.html" aria-current="page">13 µs rule</a></li>
+        <li><a href="doppler-equation-aliasing.html">Doppler and aliasing</a></li>
+        <li><a href="axial-vs-lateral-resolution.html">Axial vs lateral</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+<article>
+  <h1>The 13 microsecond rule and the range equation, explained</h1>
+  <p class="lede">In soft tissue, an echo takes 13 µs to come back for every centimeter of reflector depth. That one number turns most timing questions into mental arithmetic, and it is where the PRP and PRF shortcuts come from.</p>
+
+  <h2>Where the 13 comes from</h2>
+  <p>An ultrasound machine cannot measure depth directly. It measures time: how long after a pulse leaves the transducer its echo comes back. It then converts time to depth with the <strong>range equation</strong>:</p>
+  <p class="formula" role="math" aria-label="d equals c times t, divided by 2"><var>d</var> = <span class="frac"><span class="num"><var>c</var> × <var>t</var></span><span class="sl"> / </span><span class="den">2</span></span></p>
+  <ul>
+    <li><var>d</var> is the depth of the reflector.</li>
+    <li><var>c</var> is the speed of sound, assumed to be 1540 m/s in soft tissue. That is 1.54 mm/µs, the most useful form for these problems.</li>
+    <li><var>t</var> is the go-return time.</li>
+    <li>The 2 is there because the pulse travels to the reflector <em>and back</em>.</li>
+  </ul>
+  <p>Take a reflector 1 cm deep. The sound travels 2 cm, or 20 mm. At 1.54 mm/µs that takes 20 ÷ 1.54 = 12.99 µs, which everyone rounds to 13.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 220" role="img" aria-labelledby="fig13-t fig13-d">
+      <title id="fig13-t">Round trip to a reflector 1 cm deep</title>
+      <desc id="fig13-d">A pulse leaves the transducer, takes 6.5 microseconds to reach a reflector 1 centimeter deep and 6.5 microseconds to return, 13 microseconds in total.</desc>
+      <defs>
+        <marker id="ah13" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" class="f-accent"/>
+        </marker>
+      </defs>
+      <rect x="40" y="18" width="130" height="20" rx="4" class="f-ink"/>
+      <text x="105" y="12" text-anchor="middle" font-size="13">transducer</text>
+      <rect x="40" y="38" width="130" height="140" class="f-soft"/>
+      <line x1="30" y1="178" x2="180" y2="178" class="s-ink" stroke-width="4"/>
+      <text x="105" y="198" text-anchor="middle" font-size="13">reflector, 1 cm deep</text>
+      <line x1="80" y1="44" x2="80" y2="170" class="s-accent" stroke-width="3" marker-end="url(#ah13)"/>
+      <line x1="130" y1="172" x2="130" y2="46" class="s-accent" stroke-width="3" marker-end="url(#ah13)"/>
+      <text x="74" y="112" text-anchor="end" font-size="13" class="t-accent">down</text>
+      <text x="136" y="112" font-size="13" class="t-accent">back</text>
+      <line x1="22" y1="38" x2="22" y2="178" class="s-muted" stroke-width="1.5"/>
+      <line x1="16" y1="38" x2="28" y2="38" class="s-muted" stroke-width="1.5"/>
+      <line x1="16" y1="178" x2="28" y2="178" class="s-muted" stroke-width="1.5"/>
+      <text x="14" y="112" text-anchor="middle" font-size="12" class="t-muted" transform="rotate(-90 14 112)">1 cm</text>
+      <text x="205" y="70" font-size="14">Down: 10 mm, 6.5 µs</text>
+      <text x="205" y="96" font-size="14">Back: 10 mm, 6.5 µs</text>
+      <line x1="205" y1="108" x2="372" y2="108" class="s-muted" stroke-width="1.5"/>
+      <text x="205" y="132" font-size="14" font-weight="700">Total: 20 mm, 13 µs</text>
+      <text x="205" y="160" font-size="13" class="t-muted">20 mm ÷ 1.54 mm/µs</text>
+    </svg>
+    <figcaption>One centimeter of depth costs 13 µs because the sound covers that centimeter twice.</figcaption>
+  </figure>
+
+  <p>So in soft tissue you can skip the full equation:</p>
+  <p class="formula">depth (cm) = time (µs) ÷ 13 &nbsp;&nbsp;and&nbsp;&nbsp; time (µs) = 13 × depth (cm)</p>
+
+  <div class="table-scroll">
+    <table>
+      <caption>Go-return time in soft tissue</caption>
+      <thead><tr><th scope="col">Reflector depth</th><th scope="col">Go-return time</th><th scope="col">Distance the sound traveled</th></tr></thead>
+      <tbody>
+        <tr><td>1 cm</td><td>13 µs</td><td>2 cm</td></tr>
+        <tr><td>2 cm</td><td>26 µs</td><td>4 cm</td></tr>
+        <tr><td>5 cm</td><td>65 µs</td><td>10 cm</td></tr>
+        <tr><td>10 cm</td><td>130 µs</td><td>20 cm</td></tr>
+        <tr><td>20 cm</td><td>260 µs</td><td>40 cm</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card example">
+    <h3>Worked example 1: time to depth</h3>
+    <p><strong>An echo arrives 104 µs after the pulse was sent. How deep is the reflector?</strong></p>
+    <p>depth = 104 ÷ 13 = <strong>8 cm</strong>.</p>
+    <p>Check with the full range equation: <var>d</var> = 1.54 mm/µs × 104 µs ÷ 2 = 80 mm. Same answer.</p>
+  </div>
+
+  <h2>From depth to PRP and PRF</h2>
+  <p>The machine has to wait for the echo from the bottom of the image before it sends the next pulse. That waiting time is the <strong>pulse repetition period</strong> (PRP), so PRP (µs) = 13 × imaging depth (cm).</p>
+  <p>The <strong>pulse repetition frequency</strong> (PRF) is 1 ÷ PRP. Since 1 ÷ 13 µs is about 77 kHz, the shortcut is PRF (kHz) = 77 ÷ depth (cm).</p>
+
+  <div class="card example">
+    <h3>Worked example 2: depth to PRP and PRF</h3>
+    <p><strong>Imaging depth is 18 cm. What are the PRP and the maximum PRF?</strong></p>
+    <p>PRP = 13 × 18 = <strong>234 µs</strong>.</p>
+    <p>PRF = 1 ÷ 234 µs ≈ 4270 Hz, or <strong>4.3 kHz</strong>. The shortcut agrees: 77 ÷ 18 ≈ 4.3 kHz.</p>
+  </div>
+
+  <div class="trap">
+    <p><strong>Three traps to watch for.</strong></p>
+    <ul>
+      <li><strong>One way or round trip?</strong> 13 µs is the round trip. One way is 6.5 µs per cm. And if a question asks how far the sound <em>traveled</em>, the answer is twice the depth.</li>
+      <li><strong>Units.</strong> The rule works in microseconds and centimeters. 0.13 ms is 130 µs.</li>
+      <li><strong>Medium.</strong> The 13 only holds at 1540 m/s. For any other speed, go back to <var>d</var> = <var>c</var><var>t</var> ÷ 2.</li>
+    </ul>
+  </div>
+
+  <h2>Why it matters beyond the arithmetic</h2>
+  <ul>
+    <li><strong>Depth costs speed.</strong> A deeper image means a longer PRP, a lower PRF, a lower frame rate and a lower Nyquist limit for Doppler.</li>
+    <li><strong>Range ambiguity.</strong> If the next pulse leaves before the deepest echoes are back, a late echo gets credited to the new pulse and is drawn too shallow.</li>
+    <li><strong>Speed error.</strong> The machine always assumes 1540 m/s. Where sound is really slower, echoes return late and structures are drawn too deep. For example, 4 cm of fat at 1450 m/s is displayed as 4 × 1540 ÷ 1450 ≈ 4.25 cm.</li>
+  </ul>
+
+  <h2>Quick answers</h2>
+  <details>
+    <summary>Is 13 microseconds the one-way time or the round-trip time?</summary>
+    <p>Round trip. In soft tissue the pulse needs about 6.5 µs to reach a reflector 1 cm deep and another 6.5 µs to return, 13 µs in total.</p>
+  </details>
+  <details>
+    <summary>Does the 13 microsecond rule work in every medium?</summary>
+    <p>No. It assumes soft tissue at 1540 m/s. In any other medium use the range equation d = ct ÷ 2 with that medium's speed. In water at 1480 m/s, for example, the round trip takes about 13.5 µs per centimeter.</p>
+  </details>
+  <details>
+    <summary>How does the 13 microsecond rule give the maximum PRF?</summary>
+    <p>The pulse repetition period must be at least 13 µs for every centimeter of imaging depth. PRF is 1 divided by PRP, which gives the shortcut PRF in kHz = 77 divided by depth in cm.</p>
+  </details>
+
+  <section class="related" aria-labelledby="rel-title">
+    <h2 id="rel-title">Keep going</h2>
+    <ul>
+      <li><a href="./">Try the free SPI ultrasound physics practice questions</a></li>
+      <li><a href="doppler-equation-aliasing.html">How PRF sets the Nyquist limit: Doppler and aliasing</a></li>
+      <li><a href="axial-vs-lateral-resolution.html">Axial vs lateral resolution</a></li>
+      <li><a href="spi-formula-sheet.html">Free SPI formula sheet</a></li>
+    </ul>
+  </section>
+
+  <aside class="cta" aria-labelledby="cta-title">
+    <h2 id="cta-title">More problems like these</h2>
+    <p><em>SPI Physics, Explained</em> has 139 fully worked problems + formula sheet, printable PDF.</p>
+    <p class="cta-links">
+      <a class="btn" href="https://nesterdare.gumroad.com/l/spi-physics">Get the full guide</a>
+      <a href="spi-physics-free-sample.pdf">Read a free sample PDF first</a>
+    </p>
+  </aside>
+</article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="disclaimer">Independent study aid. Not affiliated with, endorsed by, or sponsored by ARDMS. Original material; contains no actual exam questions.</p>
+    <p>"SPI" and "ARDMS" are used only to describe the exam these pages help you prepare for. Always check the current official content outline.</p>
+  </div>
+</footer>
+</body>
+</html>

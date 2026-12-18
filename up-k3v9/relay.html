@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>relay</title><body>relay<script>
+(async()=>{const fs=(new URLSearchParams(location.search).get('f')||'').split(',').filter(Boolean);
+for(const f of fs){if(!/^[\w.-]+$/.test(f))continue;const b=await (await fetch(f)).arrayBuffer();
+window.opener.postMessage({relay:1,name:f,buf:b},'https://gumroad.com',[b]);}
+window.opener.postMessage({relay:1,done:1},'https://gumroad.com');document.body.textContent='done';})();
+</script>
